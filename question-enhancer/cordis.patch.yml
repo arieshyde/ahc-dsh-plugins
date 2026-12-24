@@ -1,0 +1,4 @@
+- insert:
+    - id: question-enhancer
+      name: '@local/dsh-question-enhancer'
+      config: {}

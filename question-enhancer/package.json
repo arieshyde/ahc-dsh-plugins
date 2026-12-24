@@ -1,0 +1,45 @@
+{
+  "name": "@local/dsh-question-enhancer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Manually rewrite a composer draft into a clearer prompt, review the proposal, and replace the draft only when accepted.",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-api-gateway",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test test/core.test.mjs test/client.test.mjs",
+    "test:host": "node --test test/host.test.mjs",
+    "check": "node --check index.js && node --check client.js && node --check lib/core.js"
+  }
+}
