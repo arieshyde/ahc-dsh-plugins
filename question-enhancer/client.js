@@ -23,6 +23,8 @@ window.__ModuleLoader__.load({
       'action.enhance': '增强',
       'action.enhancing': '增强中…',
       'action.fulltext': '全文',
+      'action.expand': '展开',
+      'action.collapse': '收起',
       'action.use': '使用',
       'action.discard': '放弃',
       'action.cancel': '取消',
@@ -39,6 +41,9 @@ window.__ModuleLoader__.load({
       'review.refWarning': '使用会替换草稿，引用芯片将变为纯文本，不会自动发送。',
       'review.stale': '草稿已更改，此提案已过期，不能使用。请重新增强，或放弃后重新输入。',
       'review.announce': '已生成增强建议，等待审阅。',
+      'review.expandTitle': '展开查看增强结果全文',
+      'review.collapseTitle': '收起增强结果，恢复两行预览',
+      'review.previewAria': '增强后的提示词预览',
       'error.title': '提示词增强未完成',
       'error.empty': '请输入要增强的提示词草稿。',
       'error.tooLong': '草稿超过 100000 字符上限，请分段增强。',
@@ -58,6 +63,8 @@ window.__ModuleLoader__.load({
       'action.enhance': 'Enhance',
       'action.enhancing': 'Enhancing…',
       'action.fulltext': 'Full text',
+      'action.expand': 'Expand',
+      'action.collapse': 'Collapse',
       'action.use': 'Use',
       'action.discard': 'Discard',
       'action.cancel': 'Cancel',
@@ -74,6 +81,9 @@ window.__ModuleLoader__.load({
       'review.refWarning': 'Use replaces the draft; reference chips become plain text. Nothing is sent automatically.',
       'review.stale': 'The draft changed, so this proposal is out of date and cannot be used. Enhance again, or discard and keep editing.',
       'review.announce': 'Enhancement ready for review.',
+      'review.expandTitle': 'Expand to read the full enhanced prompt',
+      'review.collapseTitle': 'Collapse to the two-line preview',
+      'review.previewAria': 'Enhanced prompt preview',
       'error.title': 'Enhancement did not finish',
       'error.empty': 'Enter a prompt draft to enhance.',
       'error.tooLong': 'The draft exceeds the 100,000-character limit. Split it into smaller parts.',
@@ -87,7 +97,7 @@ window.__ModuleLoader__.load({
       'dialog.copyFailed': 'Copy failed. Select the text and copy it manually.',
     };
 
-    /** Only the theme tokens published by the live Theme inspect provider are used here. */
+    /** Colors use only live Theme tokens; layout reuses the host composer's width variables. */
     const CSS = `
 .dsh-qe-toolbar{display:inline-flex;align-items:center;gap:2px;flex:none}
 .dsh-qe-tool{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:5px;height:28px;padding:0 8px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--dsw-alias-label-secondary);font:inherit;font-size:13px;font-weight:500;line-height:20px;white-space:nowrap;cursor:pointer}
@@ -97,8 +107,8 @@ window.__ModuleLoader__.load({
 .dsh-qe-tool:disabled{color:var(--dsw-alias-state-idle-primary);opacity:1;cursor:default}
 .dsh-qe-spinner{box-sizing:border-box;flex:none;width:14px;height:14px;border:1.5px solid currentColor;border-top-color:transparent;border-radius:50%;animation:dsh-qe-spin .8s linear infinite}
 @keyframes dsh-qe-spin{to{transform:rotate(360deg)}}
-.dsh-qe-dock{display:flex;justify-content:center;width:100%;box-sizing:border-box}
-.dsh-qe-card{box-sizing:border-box;width:min(100%,640px);margin:4px 0 6px;padding:12px 14px;border:1px solid var(--dsw-alias-border-l1);border-radius:12px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary);box-shadow:0 1px 2px color-mix(in srgb,var(--dsw-alias-label-primary) 8%,transparent);font:inherit}
+.dsh-qe-dock{display:flex;justify-content:center;width:100%;box-sizing:border-box;padding:0 var(--dsh-composer-side-clearance)}
+.dsh-qe-card{box-sizing:border-box;width:100%;max-width:var(--dsh-composer-card-max-width);margin:4px 0 6px;padding:12px 14px;border:1px solid var(--dsw-alias-border-l1);border-radius:12px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary);box-shadow:0 1px 2px color-mix(in srgb,var(--dsw-alias-label-primary) 8%,transparent);font:inherit}
 .dsh-qe-card:focus{outline:none}
 .dsh-qe-card:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}
 .dsh-qe-card[data-tone="error"]{border-color:color-mix(in srgb,var(--dsw-alias-state-error-primary) 45%,var(--dsw-alias-border-l1))}
@@ -108,6 +118,8 @@ window.__ModuleLoader__.load({
 .dsh-qe-titleIcon{display:inline-flex;flex:none;align-items:center;justify-content:center;color:var(--dsw-alias-brand-primary)}
 .dsh-qe-titleIconError{color:var(--dsw-alias-state-error-primary)}
 .dsh-qe-preview{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:8px 0 10px;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--dsw-alias-label-primary)}
+.dsh-qe-previewExpanded{display:block;max-height:min(50dvh,480px);overflow-x:hidden;overflow-y:auto;padding-right:4px;overscroll-behavior:contain;scrollbar-gutter:stable}
+.dsh-qe-preview:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}
 .dsh-qe-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px}
 .dsh-qe-hint{flex:1 1 220px;min-width:0;font-size:12px;line-height:18px;color:var(--dsw-alias-label-secondary)}
 .dsh-qe-actions{display:flex;flex:none;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-left:auto}
@@ -652,6 +664,63 @@ window.__ModuleLoader__.load({
         ), document.body);
     }
 
+    /**
+     * Let a clipped two-line proposal preview expand in place. The toggle is
+     * measured from the actually rendered preview, so short proposals keep the
+     * compact card without a control that would do nothing.
+     */
+    function useExpandablePreview(phase, sessionId, proposal) {
+      const [expandedKey, setExpandedKey] = useState('');
+      const [overflowKey, setOverflowKey] = useState('');
+      const previewRef = useRef(null);
+      const reviewKey = phase === 'review' ? `${sessionId}\u0000${proposal}` : '';
+      const expanded = reviewKey !== '' && expandedKey === reviewKey;
+      const expandable = reviewKey !== '' && (expanded || overflowKey === reviewKey);
+
+      // Never carry an open preview into another phase or session.
+      useEffect(() => {
+        if (phase !== 'review') {
+          setExpandedKey('');
+          setOverflowKey('');
+        }
+      }, [phase]);
+      useEffect(() => {
+        setExpandedKey('');
+        setOverflowKey('');
+      }, [sessionId]);
+
+      useEffect(() => {
+        if (phase !== 'review' || expanded) return undefined;
+        const preview = previewRef.current;
+        if (preview === null) return undefined;
+        const measure = () => {
+          const overflows = preview.scrollHeight > preview.clientHeight + 1;
+          setOverflowKey(current => {
+            const next = overflows ? reviewKey : '';
+            return current === next ? current : next;
+          });
+        };
+        measure();
+        if (typeof ResizeObserver === 'function') {
+          const observer = new ResizeObserver(measure);
+          observer.observe(preview);
+          return () => observer.disconnect();
+        }
+        if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+          window.addEventListener('resize', measure);
+          return () => window.removeEventListener('resize', measure);
+        }
+        return undefined;
+      }, [phase, expanded, reviewKey]);
+
+      const toggle = useCallback(() => {
+        if (reviewKey === '') return;
+        setExpandedKey(current => current === reviewKey ? '' : reviewKey);
+      }, [reviewKey]);
+
+      return { previewRef, expanded, expandable, toggle };
+    }
+
     function QuestionEnhancerDock({ sessionId, useInput, inputActions, store, t }) {
       const draft = useInput((input) => input.draft);
       const inputPhase = useInput((input) => input.phase);
@@ -666,6 +735,8 @@ window.__ModuleLoader__.load({
         && (inputPhase !== 'plain' || draft.trim() !== state.sourceDraft);
       const reviewCardId = `dsh-qe-proposal-${encodeURIComponent(sessionId)}`;
       const hintId = `dsh-qe-review-hint-${encodeURIComponent(sessionId)}`;
+      const previewId = `dsh-qe-preview-${encodeURIComponent(sessionId)}`;
+      const preview = useExpandablePreview(phase, sessionId, state.proposal);
 
       // Move focus only when it is still on our controls or fell back to the
       // document. Never steal focus from someone who returned to typing.
@@ -762,8 +833,14 @@ window.__ModuleLoader__.load({
             h('span', { className: 'dsh-qe-titleIcon', 'aria-hidden': 'true' }, h(SparkIcon, { size: 15 })),
             h('span', null, t('review.title')))),
         h('div', {
-          className: 'dsh-qe-preview',
+          ref: preview.previewRef,
+          id: previewId,
+          className: preview.expanded ? 'dsh-qe-preview dsh-qe-previewExpanded' : 'dsh-qe-preview',
+          role: 'region',
+          'aria-label': t('review.previewAria'),
+          tabIndex: preview.expanded ? 0 : undefined,
           'data-question-enhancer': 'preview',
+          'data-expanded': preview.expanded ? 'true' : undefined,
         }, state.proposal),
         h('div', { className: 'dsh-qe-footer' },
           h('span', {
@@ -775,6 +852,17 @@ window.__ModuleLoader__.load({
             ? t('review.stale')
             : hasReferences ? t('review.refWarning') : t('review.hint')),
           h('div', { className: 'dsh-qe-actions' },
+            preview.expandable
+              ? h('button', {
+                type: 'button',
+                className: 'dsh-qe-btn dsh-qe-btnSm',
+                onClick: preview.toggle,
+                title: preview.expanded ? t('review.collapseTitle') : t('review.expandTitle'),
+                'aria-expanded': preview.expanded ? 'true' : 'false',
+                'aria-controls': previewId,
+                'data-question-enhancer': 'toggle-preview',
+              }, preview.expanded ? t('action.collapse') : t('action.expand'))
+              : null,
             h('button', {
               type: 'button',
               className: 'dsh-qe-btn dsh-qe-btnSm',

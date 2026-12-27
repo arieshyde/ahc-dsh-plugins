@@ -166,6 +166,10 @@ test('apply mounts one strict codec Remote contribution and both composer slots'
   assert.equal(dicts.en['action.enhance'], 'Enhance');
   assert.equal(dicts.zh['action.fulltext'], '全文');
   assert.equal(dicts.en['action.fulltext'], 'Full text');
+  assert.equal(dicts.zh['action.expand'], '展开');
+  assert.equal(dicts.zh['action.collapse'], '收起');
+  assert.equal(dicts.en['action.expand'], 'Expand');
+  assert.equal(dicts.en['action.collapse'], 'Collapse');
   assert.equal(dicts.en['action.use'], 'Use');
   assert.equal(dicts.en['action.discard'], 'Discard');
   assert.equal(dicts.en['action.cancel'], 'Cancel');
@@ -229,6 +233,31 @@ test('all CSS color tokens come from the live Theme inspect allowlist', () => {
   assert.ok(tokens.length > 0);
   for (const token of tokens) assert.ok(allowed.has(token), `unexpected theme token: ${token}`);
   assert.doesNotMatch(source, /#[0-9a-fA-F]{3,8}\b/);
+});
+
+test('the dock card follows the host composer width instead of a fixed cap', () => {
+  const dockRule = source.match(/\.dsh-qe-dock\{([^}]*)\}/)?.[1];
+  const cardRule = source.match(/\.dsh-qe-card\{([^}]*)\}/)?.[1];
+  assert.ok(dockRule, 'dock rule must exist');
+  assert.ok(cardRule, 'card rule must exist');
+  assert.match(dockRule, /padding:0 var\(--dsh-composer-side-clearance\)/);
+  assert.match(cardRule, /width:100%/);
+  assert.match(cardRule, /max-width:var\(--dsh-composer-card-max-width\)/);
+  assert.doesNotMatch(cardRule, /640px/);
+});
+
+test('long proposals expose an accessible inline expand/collapse preview', () => {
+  const expandedRule = source.match(/\.dsh-qe-previewExpanded\{([^}]*)\}/)?.[1];
+  assert.ok(expandedRule, 'expanded preview rule must exist');
+  assert.match(expandedRule, /display:block/);
+  assert.match(expandedRule, /max-height:min\(50dvh,480px\)/);
+  assert.match(expandedRule, /overflow-y:auto/);
+  assert.match(source, /scrollHeight > preview\.clientHeight \+ 1/);
+  assert.match(source, /new ResizeObserver\(measure\)/);
+  assert.match(source, /'aria-expanded': preview\.expanded \? 'true' : 'false'/);
+  assert.match(source, /'aria-controls': previewId/);
+  assert.match(source, /preview\.expanded \? t\('action\.collapse'\) : t\('action\.expand'\)/);
+  assert.match(source, /tabIndex: preview\.expanded \? 0 : undefined/);
 });
 
 test('store resolves the mounted Remote namespace through ctx.get and moves through progress/review/accept', async () => {

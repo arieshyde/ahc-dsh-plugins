@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Question enhancer",
-    "description": "Manually rewrite a composer draft into a clearer, actionable prompt, then replace the draft only after reviewing it. Type a draft and select Enhance; cancel generation at any time. The proposal card previews two lines. Select Full text to view and copy the whole result, Use to replace the draft, or Discard to keep it unchanged. Each enhancement sends the full draft to the configured model provider and consumes one model call. By default it follows the default model; provider, model, and timeoutMs are configurable."
+    "description": "Manually rewrite a composer draft into a clearer, actionable prompt, then replace the draft only after reviewing it. Type a draft and select Enhance; cancel generation at any time. The proposal card previews two lines; when the result is longer, select Expand to view the full text inside the card and Collapse to restore the two-line preview. Full text also opens a scrollable dialog for viewing and copying. Select Use to replace the draft or Discard to keep it unchanged. Each enhancement sends the full draft to the configured model provider and consumes one model call. By default it follows the default model; provider, model, and timeoutMs are configurable."
   }
 }
