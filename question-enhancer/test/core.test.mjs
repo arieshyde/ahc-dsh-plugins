@@ -91,7 +91,7 @@ test('positive-integer config fallback rejects malformed values', () => {
 test('bundle manifest declares the Host, Client, patch, locale, and icon resources', async () => {
   const manifest = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
   assert.equal(manifest.name, '@local/dsh-question-enhancer');
-  assert.equal(manifest.engines.dsh, '^0.3.0-rc.5');
+  assert.equal(manifest.engines.dsh, '^0.4.0-rc.2');
   assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml');
   assert.equal(manifest.dsh.client.platform, 'web');
   assert.equal(manifest.dsh.client.immediately, true);

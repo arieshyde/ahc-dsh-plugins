@@ -26,7 +26,7 @@
 
 ## 安装
 
-要求 DSH `^0.3.0-rc.5`。插件为纯 JavaScript，无需构建，也没有第三方运行时依赖。
+要求 DSH `^0.4.0-rc.2`。插件为纯 JavaScript，无需构建，也没有第三方运行时依赖。
 
 1. 在 DSH 打开 **Plugins** 页面，选择 **Add plugin**。
 2. 选中本仓库中的 `question-enhancer` 目录。

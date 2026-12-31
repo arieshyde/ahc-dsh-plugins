@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-question-enhancer",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "Manually rewrite a composer draft into a clearer prompt, review the proposal, and replace the draft only when accepted.",
@@ -21,7 +21,7 @@
     "README.md"
   ],
   "engines": {
-    "dsh": "^0.3.0-rc.5"
+    "dsh": "^0.4.0-rc.2"
   },
   "dsh": {
     "bundle": {

@@ -97,7 +97,7 @@ Host 调用 `ctx.llm.prepareCall()` 后流式收集 `BlockAssembler` 块，仅�
 | 空白/欢迎输入框 | DSH 的 Hero 与已开始会话共用常驻输入卡；工具栏和 `conversation.input.dock` 提案卡都随输入渲染，无需 DOM 桥接 |
 | 会话草稿 | 由 DSH 自身持久化；插件不读写 IndexedDB、不监听“新建会话”点击，也不额外清空草稿 |
 | 提及/引用芯片 | DSH `InputState.draft` 是纯文本投影；接受后用宿主 `setDraft(text)` 写回为纯文本，原引用芯片不会保留为芯片。存在引用时提案卡会显式提示；附件列表不受影响 |
-| 撤销粒度 | DSH 0.3.0-rc.5 的 `InputActions.setDraft()` 使用 history merge，不是独立撤销步；本插件不直接操作编辑器历史，请先用 **全文** 复制或 **放弃**，不要依赖撤销恢复原稿 |
+| 撤销粒度 | DSH 0.4.0-rc.2 的 `InputActions.setDraft()` 使用 history merge，不是独立撤销步；本插件不直接操作编辑器历史，请先用 **全文** 复制或 **放弃**，不要依赖撤销恢复原稿 |
 
 ## 包结构与开发
 
@@ -123,12 +123,12 @@ npm test
 ```
 
 客户端是直接交给 DSH 模块加载器的单文件 bundle，不依赖额外构建步骤。`engines.dsh` 声明为当前运行版
-`^0.3.0-rc.5`。升级 DSH 后若 Host 的 Remote 或 Slot 契约变化，需要按新版本重新验证。
+`^0.4.0-rc.2`。升级 DSH 后若 Host 的 Remote 或 Slot 契约变化，需要按新版本重新验证。
 
-客户端通过 `$mount()` 动态安装的 `remote.questionEnhancer` namespace 不在插件的静态 `inject` 列表中，因此
-调用时必须使用 `ctx.get('remote.questionEnhancer')` 获取；直接读取 `ctx.remote.questionEnhancer` 会被
-Cordis 以 `cannot get property "remote.questionEnhancer" without inject` 拒绝。`test/client.test.mjs` 已用
-会抛错的 getter 固定这一回归场景。
+客户端通过 `$mount()` 动态安装的 `remote:questionEnhancer` 关联服务不在插件的静态 `inject` 列表中，因此
+调用时必须使用 `ctx.get('remote:questionEnhancer')` 获取；直接读取 `ctx.remote.questionEnhancer` 会被
+Cordis 以 `cannot get property "remote:questionEnhancer" without inject` 拒绝。`test/client.test.mjs` 已用
+会抛错的 getter 和旧的点号键拦截固定这一回归场景。
 
 Host 集成测试需要能读取安装目录中的 DSH 依赖。Windows Desktop 的 ASAR 安装需以 `ELECTRON_RUN_AS_NODE=1` 使用 DSH 自带的 Electron 可执行文件运行 `--test test/host.test.mjs`（本次验证通过 `Start-Process -Wait` 捕获输出并检查退出码，测试文件不需要真实模型）：
 

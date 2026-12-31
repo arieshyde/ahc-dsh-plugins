@@ -352,8 +352,9 @@ window.__ModuleLoader__.load({
           // `$mount()` installs this namespace after the plugin's static
           // `inject` list is resolved. Reading `ctx.remote.questionEnhancer`
           // directly is therefore rejected by Cordis as an un-injected
-          // service; `ctx.get()` resolves the mounted namespace at call time.
-          const namespace = ctx.get('remote.questionEnhancer');
+          // service; `ctx.get()` resolves the associated `remote:<namespace>`
+          // service mounted at call time.
+          const namespace = ctx.get('remote:questionEnhancer');
           if (namespace === undefined || typeof namespace.enhance !== 'function') {
             throw new Error('question-enhancer: Remote namespace is unavailable');
           }

@@ -40,7 +40,10 @@ async function mountWithRemote(remoteEnhance) {
   const namespace = remoteEnhance === undefined ? undefined : { enhance: remoteEnhance };
   const ctx = {
     get(name) {
-      return name === 'remote.questionEnhancer' ? namespace : undefined;
+      if (name === 'remote.questionEnhancer') {
+        throw new Error('legacy dotted Remote service key must not be used');
+      }
+      return name === 'remote:questionEnhancer' ? namespace : undefined;
     },
     effect(callback, label) {
       const result = callback();
@@ -55,7 +58,7 @@ async function mountWithRemote(remoteEnhance) {
       get questionEnhancer() {
         // A dynamic namespace is not in this plugin's static `inject` list;
         // Cordis rejects direct property reads. The store must use ctx.get().
-        throw new Error('cannot get property "remote.questionEnhancer" without inject');
+        throw new Error('cannot get property "remote:questionEnhancer" without inject');
       },
     },
     slots: {
